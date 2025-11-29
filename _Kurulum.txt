@@ -1,0 +1,34 @@
+﻿1- Ana dizinde ve panel klasörünün içinde ki ".htaccess" dosyasında düzenleme;
+
+eğer ssl kullanmıyorsanız aşağıda ki kodların başına # ekleyin
+RewriteCond %{HTTPS} off
+RewriteRule .* https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+eğer www kullanmak istemiyorsanız aşağıda ki kodların başına # ekleyin
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule .* https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+
+
+2- Panel klasöründe "db-ayar.php" dosyasında 
+
+$site = '';
+değişkenine site adresinizi sonunda / olarak şekilde yazın.
+eğer siteniz ana dizine kurulu ise $targetFolder = '/upload/'; böyle kalmalı
+eğer siteniz bir klasör içinde kurulu ise $targetFolder = '/klasör adı/upload/'; şekline olmalı
+
+
+
+3- Son olarak 
+$db = new PDO("mysql:host=localhost;dbname=veri tabanı adı;charset=utf8", "veri tabanı kullandı adı"," veri tabanı şifresi");
+değişiklikleri yapınız
+
+
+
+Bilgilendirme:
+Kurulum tarafımızdan yapılır ise +50 TL ekstra ücrettir.
+Kurulum için WhatsApp: 0541 788 54 32 ile iletişime geçebilirsiniz.
+www.genchost.com
+
+
+Son Güncelleme : 11:39 01.11.2022
